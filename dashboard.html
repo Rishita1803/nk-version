@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Neural Kavach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">NEURAL KAVACH</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span class="username-badge">{{ session['user'] }}</span>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="hero">
+    <div class="hero-box">
+        <h1>Dashboard</h1>
+        <p>Welcome, {{ session['user'] }} 👋</p>
+        <p>Your security monitoring system is active.</p>
+    </div>
+</div>
+
+</body>
+</html>

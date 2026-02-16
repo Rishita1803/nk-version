@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Neural Kavach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">NEURAL KAVACH</div>
+    <div class="nav-links">
+        <a href="{{ url_for('login') }}">Login</a>
+    </div>
+</div>
+
+<div class="login-page">
+    <div class="login-box">
+        <h2>CREATE ACCOUNT</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">
+                  {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">REGISTER</button>
+        </form>
+
+        <div class="register">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

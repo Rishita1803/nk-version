@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neural Kavach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">NEURAL KAVACH</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        {% if 'user' in session %}
+            <span class="username-badge">{{ session['user'] }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-box">
+        <h1>Welcome to Neural Kavach</h1>
+        <p>
+            Neural Kavach is your intelligent AI-powered protection layer.
+            Monitor threats, analyze behavior, and secure your digital ecosystem
+            with next-generation defense technology.
+        </p>
+    </div>
+</div>
+
+<!-- FEATURE CARDS -->
+<div class="cards-container">
+
+    <div class="card">
+        <h3>Real-Time Threat Monitoring</h3>
+        <p>
+            Monitor system activities in real time and detect malicious behavior instantly.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Behavioral AI Detection</h3>
+        <p>
+            AI-driven models analyze suspicious activities and prevent attacks before damage occurs.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Secure Dashboard Analytics</h3>
+        <p>
+            View security insights and threat reports in a centralized dashboard.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

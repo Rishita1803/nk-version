@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Neural Kavach</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ===============================
+     NAVBAR
+================================ -->
+<div class="navbar">
+    <div class="logo">NEURAL KAVACH</div>
+
+    <div class="nav-links">
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}">DASHBOARD</a>
+            <a href="{{ url_for('logout') }}">LOGOUT</a>
+        {% else %}
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('register') }}">REGISTER</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ===============================
+     FLASH MESSAGES
+================================ -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div style="padding:10px; margin:10px; background:#00ADB5; color:#222831; text-align:center;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- ===============================
+     LOGIN BOX
+================================ -->
+<div class="login-page">
+    <div class="login-box">
+        <h2>IDENTITY VERIFICATION</h2>
+
+        <form method="POST">
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Email"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit">ACCESS SYSTEM</button>
+
+        </form>
+
+        <div class="register">
+            Don't have an account?
+            <a href="{{ url_for('register') }}" style="color:#00ADB5; text-decoration:none;">
+                Register Here
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
